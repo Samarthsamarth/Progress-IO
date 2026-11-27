@@ -1,0 +1,974 @@
+/**
+ * ProgressOS — Tasks Page Stylesheet
+ * Refined task management UI with editorial header, underline tabs,
+ * toolbar, progress card, and grouped task list.
+ * All new classes prefixed `tasks-` to avoid collisions.
+ */
+
+/* ══════════════════════════════════════════════════════════
+   1. PAGE SHELL
+   One container for consistent horizontal padding, so every
+   element's left edge aligns with the page title.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-page {
+  max-width: 960px;
+  /* Narrower than dashboard — task lists read better in a focused column */
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   2. HEADER
+   Tighter tracking on the title, muted subtitle + live date.
+   The "New Task" button sits right with a keyboard shortcut hint.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.tasks-header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.tasks-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.tasks-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.tasks-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: var(--sp-1);
+}
+
+/* Keyboard shortcut hint (the small "N" badge on the button) */
+.tasks-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.7;
+}
+
+[data-theme='light'] .tasks-kbd {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   3. TABS — Underline style
+   A thin border-bottom bar with 2px accent underline on
+   the active tab. Lighter than the pill container.
+   Count badges use tabular numerals.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tasks-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tasks-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: color 0.15s var(--ease-out);
+  /* No bottom border by default — the bar's 1px line is the track */
+}
+
+.tasks-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  /* Sits right on top of the border-bottom line */
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background: transparent;
+  border-radius: 1px 1px 0 0;
+  transition: background 0.15s var(--ease-out);
+}
+
+.tasks-tab:hover {
+  color: var(--text-primary);
+}
+
+.tasks-tab[aria-selected="true"] {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.tasks-tab[aria-selected="true"]::after {
+  background: var(--accent-primary);
+}
+
+/* Overdue tab turns red when count > 0 */
+.tasks-tab[data-danger="true"] {
+  color: var(--accent-red);
+}
+
+.tasks-tab[data-danger="true"][aria-selected="true"]::after {
+  background: var(--accent-red);
+}
+
+/* Count badge */
+.tasks-tab-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.tasks-tab[aria-selected="true"] .tasks-tab-count {
+  background: rgba(18, 183, 106, 0.1);
+  color: var(--accent-primary);
+}
+
+.tasks-tab[data-danger="true"] .tasks-tab-count {
+  background: rgba(229, 72, 77, 0.1);
+  color: var(--accent-red);
+}
+
+/* Focus ring for keyboard nav */
+.tasks-tab:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+  border-radius: var(--radius-xs);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   4. TOOLBAR — Search + filters
+   One row: search input (with icon + "/" hint) on the left,
+   then compact selects, then a "Clear" ghost button.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+/* Search wrapper with icon and keyboard hint */
+.tasks-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.tasks-search-wrap .tasks-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.tasks-search-wrap .tasks-search-hint {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tasks-search {
+  width: 100%;
+  padding: 8px 36px 8px 32px;
+  font-size: 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.tasks-search::placeholder {
+  color: var(--text-muted);
+}
+
+.tasks-search:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(18, 183, 106, 0.12);
+}
+
+/* When the search is focused, hide the "/" hint */
+.tasks-search:focus ~ .tasks-search-hint {
+  display: none;
+}
+
+/* Compact filter selects */
+.tasks-filter-select {
+  padding: 8px 32px 8px 10px;
+  font-size: 13px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: inherit;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239191a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease-out);
+  white-space: nowrap;
+}
+
+.tasks-filter-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(18, 183, 106, 0.12);
+}
+
+/* Clear filters button — only shown when filters are active */
+.tasks-clear-btn {
+  display: none;
+  /* JS toggles to inline-flex */
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s var(--ease-out), background 0.15s var(--ease-out);
+  white-space: nowrap;
+}
+
+.tasks-clear-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+}
+
+.tasks-clear-btn.visible {
+  display: inline-flex;
+}
+
+.tasks-clear-btn i,
+.tasks-clear-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   5. PROGRESS CARD — Today's progress
+   Slim, clearly visible progress bar with fraction, percentage,
+   and contextual message. Aria-live for screen readers.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-progress {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  transition: background-color 0.25s var(--ease-in-out);
+}
+
+[data-theme='light'] .tasks-progress {
+  box-shadow: var(--shadow-card-light);
+}
+
+.tasks-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.tasks-progress-fraction {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.tasks-progress-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-left: 6px;
+  font-weight: 400;
+}
+
+.tasks-progress-pct {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-primary);
+  line-height: 1;
+}
+
+/* Thicker, more visible progress bar */
+.tasks-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+[data-theme='light'] .tasks-progress-bar {
+  background: var(--border);
+}
+
+.tasks-progress-fill {
+  height: 100%;
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+  transition: width 0.5s var(--ease-out);
+  min-width: 0;
+}
+
+.tasks-progress-msg {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Completed state */
+.tasks-progress.all-done {
+  border-color: rgba(18, 183, 106, 0.2);
+}
+
+.tasks-progress.all-done .tasks-progress-fill {
+  background: var(--accent-green-light);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   6. QUICK-ADD ROW
+   Top of the task list: an inline input for fast task creation.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-quick-add {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 10px var(--sp-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  transition: border-color 0.15s var(--ease-out), background 0.15s var(--ease-out);
+}
+
+.tasks-quick-add:focus-within {
+  border-color: var(--accent-primary);
+  border-style: solid;
+  background: var(--bg-surface);
+}
+
+.tasks-quick-add-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tasks-quick-add input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  padding: 0;
+}
+
+.tasks-quick-add input::placeholder {
+  color: var(--text-muted);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   7. TASK LIST — Grouped rows with hairline dividers
+   Section labels, task rows with reveal-on-hover actions,
+   round checkboxes, metadata on one line, overdue left rule.
+   ══════════════════════════════════════════════════════════ */
+
+/* Section group label (e.g. "High priority · 3") */
+.tasks-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: var(--sp-4) 0 var(--sp-2);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.tasks-group-count {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Task list container */
+.tasks-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Individual task row */
+.tasks-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 10px var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s var(--ease-out);
+  position: relative;
+}
+
+.tasks-row:last-child {
+  border-bottom: none;
+}
+
+.tasks-row:hover {
+  background: var(--bg-elevated);
+}
+
+[data-theme='light'] .tasks-row:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Overdue row — thin danger left rule, no full red background */
+.tasks-row[data-overdue="true"] {
+  border-left: 3px solid var(--accent-red);
+  padding-left: calc(var(--sp-4) - 3px);
+}
+
+/* Task content area */
+.tasks-row-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tasks-row-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  /* Long titles truncate */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Completed task title — muted + strikethrough */
+.tasks-row-title.task-completed {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-muted);
+  text-decoration-thickness: 1px;
+}
+
+/* Metadata line: category chip, priority dot, due date, subtask count */
+.tasks-row-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  min-height: 20px;
+}
+
+/* Category chip — small and quiet */
+.tasks-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  line-height: 1.5;
+}
+
+/* Priority indicator — small dot + label, not a loud badge */
+.tasks-priority-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tasks-priority-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tasks-priority-dot[data-priority="urgent"]::before {
+  background: var(--accent-red);
+}
+
+.tasks-priority-dot[data-priority="high"]::before {
+  background: var(--accent-orange);
+}
+
+.tasks-priority-dot[data-priority="medium"]::before {
+  background: var(--accent-blue);
+}
+
+.tasks-priority-dot[data-priority="low"]::before {
+  background: var(--text-muted);
+}
+
+/* Due date */
+.tasks-due {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tasks-due[data-overdue="true"] {
+  color: var(--accent-red);
+}
+
+.tasks-due[data-today="true"] {
+  color: var(--accent-primary);
+}
+
+/* Subtask count */
+.tasks-subtask-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Meta separator dot */
+.tasks-meta-sep {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+/* Task actions — reveal on hover, always visible on touch */
+.tasks-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.12s var(--ease-out);
+  flex-shrink: 0;
+}
+
+.tasks-row:hover .tasks-row-actions {
+  opacity: 1;
+}
+
+/* On touch devices, always show actions */
+@media (hover: none) {
+  .tasks-row-actions {
+    opacity: 1;
+  }
+}
+
+.tasks-row-actions .btn-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.tasks-row-actions .btn-icon i,
+.tasks-row-actions .btn-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   8. EMPTY STATE
+   Bordered dashed container, accent-tinted icon,
+   warm copy, secondary action button.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-3);
+  padding: var(--sp-12) var(--sp-6);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.tasks-empty-icon-wrap {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(18, 183, 106, 0.08);
+}
+
+.tasks-empty-icon-wrap i,
+.tasks-empty-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-primary);
+}
+
+.tasks-empty-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.tasks-empty-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  max-width: 32ch;
+  line-height: 1.5;
+}
+
+/* Secondary action in empty state — quieter than the header button */
+.tasks-empty .btn-ghost {
+  margin-top: var(--sp-2);
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   9. SEGMENTED PRIORITY CONTROL (Modal)
+   Four segments: Low, Medium, High, Urgent.
+   Selected segment gets accent fill.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-priority-seg {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.tasks-priority-seg label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+  transition: background 0.12s var(--ease-out), color 0.12s var(--ease-out);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tasks-priority-seg label:last-child {
+  border-right: none;
+}
+
+.tasks-priority-seg label:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme='light'] .tasks-priority-seg label:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.tasks-priority-seg input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.tasks-priority-seg input:checked+span {
+  /* parent label handles the visual */
+}
+
+.tasks-priority-seg label:has(input:checked) {
+  background: var(--accent-primary);
+  color: #000;
+  font-weight: 600;
+}
+
+/* Focus ring on the segmented control */
+.tasks-priority-seg label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: -2px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   10. FLOATING ACTION BUTTON (Mobile)
+   Only visible below 768px. Replaces the header "New Task" button.
+   ══════════════════════════════════════════════════════════ */
+
+.tasks-fab {
+  display: none;
+  /* Shown via media query */
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  z-index: var(--z-raised);
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
+}
+
+.tasks-fab:hover {
+  transform: scale(1.05);
+}
+
+.tasks-fab:active {
+  transform: scale(0.95);
+}
+
+.tasks-fab i,
+.tasks-fab svg {
+  width: 22px;
+  height: 22px;
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   11. ANIMATIONS
+   Staggered entrance, task complete/undo transitions.
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes tasks-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tasks-animate-in {
+  opacity: 0;
+  animation: tasks-fade-up 0.35s var(--ease-out) forwards;
+}
+
+/* Completed task slide-down — applied briefly before re-render */
+@keyframes tasks-slide-out {
+  to {
+    opacity: 0.4;
+    transform: translateX(8px);
+  }
+}
+
+.tasks-completing {
+  animation: tasks-slide-out 0.3s var(--ease-out) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasks-animate-in {
+    opacity: 1;
+    animation: none;
+  }
+  .tasks-completing {
+    animation: none;
+  }
+  .tasks-progress-fill {
+    transition: none;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════
+   12. RESPONSIVE
+   1100px: toolbar wraps, search full-width on top.
+   768px: single column, horizontal tab scroll, FAB visible,
+   metadata stacks under title, 44px tap targets.
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1100px) {
+  .tasks-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .tasks-search-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+    order: -1;
+    /* search goes on top row */
+  }
+}
+
+@media (max-width: 768px) {
+  .tasks-page {
+    padding: var(--sp-4) var(--sp-3);
+    gap: var(--sp-3);
+  }
+
+  /* Hide the desktop "New Task" button, show FAB instead */
+  .tasks-header .btn-primary {
+    display: none;
+  }
+
+  .tasks-fab {
+    display: flex;
+  }
+
+  /* Tabs scroll horizontally with snap */
+  .tasks-tabs {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1px;
+    /* prevents clipping of the underline */
+  }
+
+  .tasks-tab {
+    scroll-snap-align: start;
+    padding: 10px 14px 12px;
+    /* Minimum 44px tap target */
+    min-height: 44px;
+  }
+
+  /* Task row: metadata stacks under title */
+  .tasks-row {
+    align-items: flex-start;
+    padding: 12px var(--sp-3);
+    min-height: 44px;
+  }
+
+  .tasks-row-meta {
+    flex-wrap: wrap;
+  }
+
+  /* Title can wrap on mobile */
+  .tasks-row-title {
+    white-space: normal;
+  }
+
+  /* Actions always visible on mobile (touch) */
+  .tasks-row-actions {
+    opacity: 1;
+  }
+
+  /* Search and selects go full width */
+  .tasks-search-wrap {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .tasks-filter-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Progress card compact */
+  .tasks-progress-fraction {
+    font-size: 18px;
+  }
+}

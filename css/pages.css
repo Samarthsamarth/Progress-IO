@@ -1,0 +1,647 @@
+/**
+ * ProgressOS — Pages Stylesheet
+ * Page-specific styles for Coding, Habits, Goals, Notes, and other views.
+ */
+
+/* ══════════════════════════════════════════════════════════
+   1. CODING & DSA TRACKER
+   ══════════════════════════════════════════════════════════ */
+.coding-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+  .coding-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .coding-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Difficulty Breakdown */
+.diff-breakdown-card {
+  margin-bottom: 24px;
+}
+
+.diff-bars-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .diff-bars-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diff-stat-item {
+  background: var(--bg-elevated);
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Topic Progress Bars */
+.topics-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .topics-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.topic-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg-elevated);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.topic-name {
+  width: 130px;
+  min-width: 130px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topic-progress {
+  flex: 1;
+  min-width: 60px;
+}
+
+.topic-count {
+  width: 44px;
+  min-width: 44px;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Problem Table */
+.problem-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.problem-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.problem-table th {
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.problem-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.problem-table tr:last-child td {
+  border-bottom: none;
+}
+
+.problem-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.revisit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+}
+
+.revisit-btn:hover {
+  color: var(--accent-orange);
+  background: var(--bg-elevated);
+}
+
+.revisit-btn.active {
+  color: var(--accent-orange);
+}
+
+/* ══════════════════════════════════════════════════════════
+   2. HABIT TRACKER
+   ══════════════════════════════════════════════════════════ */
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.habit-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.habit-card.habit-done {
+  border-color: rgba(16, 185, 129, 0.3);
+  background: linear-gradient(135deg, var(--bg-surface), rgba(16, 185, 129, 0.04));
+}
+
+.habit-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.habit-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.habit-toggle-btn:hover {
+  border-color: var(--accent-green);
+  transform: scale(1.05);
+}
+
+.habit-toggle-btn.completed {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #000000;
+}
+
+/* Weekly Habit Matrix Table */
+.habit-matrix-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-surface);
+}
+
+.habit-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.habit-matrix th,
+.habit-matrix td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.habit-matrix th {
+  background: var(--bg-elevated);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.habit-matrix td:first-child,
+.habit-matrix th:first-child {
+  text-align: left;
+  padding-left: 20px;
+}
+
+.habit-day-bubble {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: transparent;
+  color: transparent;
+}
+
+.habit-day-bubble:hover {
+  border-color: var(--accent-green);
+}
+
+.habit-day-bubble.done {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #000000;
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. GOALS
+   ══════════════════════════════════════════════════════════ */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 20px;
+}
+
+.goal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.2s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.goal-milestone-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: background 0.15s ease;
+}
+
+.goal-milestone-item:hover {
+  background: var(--bg-elevated);
+}
+
+.goal-milestone-item.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════════
+   4. NOTES & JOURNAL
+   ══════════════════════════════════════════════════════════ */
+.notes-container {
+  display: flex;
+  min-height: calc(100vh - 170px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.notes-sidebar {
+  width: 340px;
+  min-width: 340px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.note-item:hover {
+  background: var(--bg-elevated);
+}
+
+.note-item.active {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.notes-editor-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-base);
+}
+
+.note-editor-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-title-input {
+  font-size: 22px;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+}
+
+.note-title-input::placeholder {
+  color: var(--text-muted);
+}
+
+.note-editor-body {
+  flex: 1;
+  padding: 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  resize: none;
+  width: 100%;
+  outline: none;
+  font-family: inherit;
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .notes-container {
+    flex-direction: column;
+    min-height: calc(100vh - 120px);
+  }
+
+  .notes-sidebar {
+    width: 100%;
+    min-width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .notes-container.editing-mobile .notes-sidebar {
+    display: none;
+  }
+
+  .notes-container:not(.editing-mobile) .notes-editor-pane {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   7. ACHIEVEMENTS SECTION
+   ---------------------------------------------------------- */
+
+/* Utility for 7‑column grid used by calendar module */
+.grid-7 {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.achievements-container {
+  padding: 24px 32px;
+  background: var(--bg-base);
+  min-height: calc(100vh - 120px);
+}
+.achievements-header {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.achievements-title {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+}
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+/* ----------------------------------------------------------
+   8. CALENDAR SECTION
+   ---------------------------------------------------------- */
+.calendar-container {
+  max-width: 380px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-family);
+}
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+}
+.calendar-title {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+}
+.calendar-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.calendar-btn:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 8px 0;
+  background: var(--bg-surface);
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 8px;
+}
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-primary);
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.calendar-day.inactive {
+  color: var(--text-muted);
+}
+.calendar-day:hover {
+  background: var(--bg-elevated);
+}
+.calendar-day.today {
+  background: var(--accent-primary);
+  color: #000000;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .calendar-container {
+    max-width: 100%;
+  }
+}
+/* ------------------------------------------------------------------
+   Calendar and Achievements CSS adjustments to match JS module class names
+   ------------------------------------------------------------------ */
+/* Calendar overrides */
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.calendar-nav .btn {
+  min-width: 40px;
+}
+
+/* Header for calendar (generated via JS) uses .page-header already styled */
+
+/* Weekday header cells */
+.calendar-day-header {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 8px 0;
+}
+
+/* Calendar grid container */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 8px;
+}
+
+/* Individual day cells */
+.calendar-cell {
+  min-height: 80px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  color: var(--text-primary);
+}
+.calendar-cell.other-month {
+  opacity: 0.4;
+}
+.calendar-cell:hover {
+  background: var(--bg-elevated);
+}
+.calendar-cell.today {
+  border: 2px solid var(--accent-primary);
+  background: var(--bg-elevated);
+  color: #000;
+  font-weight: 600;
+}
+
+/* Dots inside calendar cells */
+.calendar-dots {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.calendar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Achievements grid already defined, ensure spacing */
+.achievements-grid {
+  gap: 16px;
+}

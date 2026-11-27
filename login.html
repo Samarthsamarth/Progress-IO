@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in or create your ProgressOS account to start tracking habits and building streaks." />
+  <!-- CSRF token placeholder — populate server-side -->
+  <meta name="csrf-token" content="" />
+  <title>ProgressOS — Sign in</title>
+
+  <!-- Design tokens (must load before auth.css) -->
+  <link rel="stylesheet" href="css/main.css" />
+  <!-- Auth-specific styles -->
+  <link rel="stylesheet" href="css/auth.css" />
+
+  <!-- Lucide icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body data-auth-state="login">
+<div class="auth-shell">
+
+  <!-- ══════════════════════════════════════════
+       LEFT: FORM COLUMN
+  ══════════════════════════════════════════ -->
+  <div class="auth-form-col">
+
+    <!-- Theme toggle -->
+    <button
+      id="auth-theme-toggle"
+      class="auth-theme-toggle"
+      aria-label="Switch to light mode"
+      type="button"
+    >
+      <i data-lucide="sun" width="16" height="16"></i>
+    </button>
+
+    <div class="auth-form-inner">
+
+      <!-- Logo -->
+      <div class="auth-logo-wrap">
+        <div class="auth-logo-mark" aria-hidden="true">P</div>
+        <span class="auth-logo-name">ProgressOS</span>
+      </div>
+
+      <!-- ─────────────────────────────────
+           LOGIN PANEL
+      ───────────────────────────────── -->
+      <div class="auth-panel" data-panel="login" role="region" aria-label="Sign in">
+
+        <!-- Server error live region -->
+        <div
+          id="login-server-error"
+          class="auth-server-error"
+          role="alert"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <div class="auth-panel-header">
+          <h1 class="auth-panel-headline">Pick up where you left off</h1>
+          <p class="auth-panel-subtext">Your streaks are waiting.</p>
+        </div>
+
+        <form
+          id="login-form"
+          class="auth-form"
+          novalidate
+          action="/api/auth/login"
+          method="POST"
+        >
+          <!-- Email -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="login-email">Email</label>
+            <div class="auth-input-wrap">
+              <input
+                id="login-email"
+                name="email"
+                class="auth-input"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-describedby="login-email-error"
+                required
+              />
+            </div>
+            <div id="login-email-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Password -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="login-password">Password</label>
+            <div class="auth-input-wrap">
+              <input
+                id="login-password"
+                name="password"
+                class="auth-input auth-input--password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Your password"
+                aria-describedby="login-password-error"
+                required
+              />
+              <button
+                type="button"
+                class="auth-pw-toggle"
+                aria-label="Show password"
+              >
+                <i data-lucide="eye" width="16" height="16"></i>
+              </button>
+            </div>
+            <div id="login-password-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Remember me + Forgot -->
+          <div class="auth-forgot-row">
+            <label class="auth-checkbox-label">
+              <input
+                id="login-remember"
+                name="remember_me"
+                class="auth-checkbox"
+                type="checkbox"
+                autocomplete="off"
+              />
+              Remember me
+            </label>
+            <button
+              type="button"
+              class="auth-forgot-link"
+              data-auth-goto="forgot"
+              aria-label="Forgot your password? Go to reset form."
+            >
+              Forgot password?
+            </button>
+          </div>
+
+          <!-- Submit -->
+          <button
+            id="login-submit"
+            type="submit"
+            class="auth-btn-primary"
+            aria-label="Sign in to your account"
+          >
+            Sign in
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider" aria-hidden="true">
+          <span class="auth-divider-text">or</span>
+        </div>
+
+        <!-- Social -->
+        <div class="auth-social-wrap" role="group" aria-label="Sign in with a provider">
+          <button type="button" class="auth-social-btn" aria-label="Continue with Google">
+            <!-- Monochrome Google logo -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button type="button" class="auth-social-btn" aria-label="Continue with GitHub">
+            <!-- Monochrome GitHub logo -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            Continue with GitHub
+          </button>
+        </div>
+
+        <!-- Footer -->
+        <p class="auth-panel-footer">
+          New here?
+          <a href="#signup" data-auth-goto="signup">Create an account</a>
+        </p>
+
+      </div><!-- /login panel -->
+
+
+      <!-- ─────────────────────────────────
+           SIGN-UP PANEL
+      ───────────────────────────────── -->
+      <div class="auth-panel" data-panel="signup" role="region" aria-label="Create account">
+
+        <!-- Server error live region -->
+        <div
+          id="signup-server-error"
+          class="auth-server-error"
+          role="alert"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <div class="auth-panel-header">
+          <h1 class="auth-panel-headline">Start your first streak</h1>
+          <p class="auth-panel-subtext">Track what matters, every single day.</p>
+        </div>
+
+        <form
+          id="signup-form"
+          class="auth-form"
+          novalidate
+          action="/api/auth/signup"
+          method="POST"
+        >
+          <!-- Full name -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="signup-name">Full name</label>
+            <div class="auth-input-wrap">
+              <input
+                id="signup-name"
+                name="name"
+                class="auth-input"
+                type="text"
+                autocomplete="name"
+                placeholder="Ada Lovelace"
+                aria-describedby="signup-name-error"
+                required
+              />
+            </div>
+            <div id="signup-name-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Email -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="signup-email">Email</label>
+            <div class="auth-input-wrap">
+              <input
+                id="signup-email"
+                name="email"
+                class="auth-input"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-describedby="signup-email-error"
+                required
+              />
+            </div>
+            <div id="signup-email-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Password + strength -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="signup-password">Password</label>
+            <div class="auth-input-wrap">
+              <input
+                id="signup-password"
+                name="password"
+                class="auth-input auth-input--password"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Create a strong password"
+                aria-describedby="signup-password-error signup-strength-hint"
+                required
+              />
+              <button
+                type="button"
+                class="auth-pw-toggle"
+                aria-label="Show password"
+              >
+                <i data-lucide="eye" width="16" height="16"></i>
+              </button>
+            </div>
+            <!-- Strength bar -->
+            <div class="auth-strength-wrap" aria-hidden="true">
+              <div id="signup-strength-bar" class="auth-strength-bar">
+                <div class="auth-strength-seg"></div>
+                <div class="auth-strength-seg"></div>
+                <div class="auth-strength-seg"></div>
+                <div class="auth-strength-seg"></div>
+              </div>
+              <div id="signup-strength-hint" class="auth-strength-hint" aria-live="polite"></div>
+            </div>
+            <div id="signup-password-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            id="signup-submit"
+            type="submit"
+            class="auth-btn-primary"
+            style="margin-top: 6px;"
+            aria-label="Create your ProgressOS account"
+          >
+            Create account
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="auth-divider" aria-hidden="true">
+          <span class="auth-divider-text">or</span>
+        </div>
+
+        <!-- Social -->
+        <div class="auth-social-wrap" role="group" aria-label="Sign up with a provider">
+          <button type="button" class="auth-social-btn" aria-label="Continue with Google">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button type="button" class="auth-social-btn" aria-label="Continue with GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            Continue with GitHub
+          </button>
+        </div>
+
+        <!-- Footer -->
+        <p class="auth-panel-footer">
+          Already have an account?
+          <a href="#login" data-auth-goto="login">Sign in</a>
+        </p>
+
+      </div><!-- /signup panel -->
+
+
+      <!-- ─────────────────────────────────
+           FORGOT PASSWORD PANEL
+      ───────────────────────────────── -->
+      <div class="auth-panel" data-panel="forgot" role="region" aria-label="Reset password">
+
+        <!-- Server error live region -->
+        <div
+          id="forgot-server-error"
+          class="auth-server-error"
+          role="alert"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
+        <div class="auth-panel-header">
+          <h1 class="auth-panel-headline">Reset your password</h1>
+          <p class="auth-panel-subtext">We'll email you a reset link.</p>
+        </div>
+
+        <form
+          id="forgot-form"
+          class="auth-form"
+          novalidate
+          action="/api/auth/forgot-password"
+          method="POST"
+        >
+          <!-- Email -->
+          <div class="auth-form-group">
+            <label class="auth-form-label" for="forgot-email">Email address</label>
+            <div class="auth-input-wrap">
+              <input
+                id="forgot-email"
+                name="email"
+                class="auth-input"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-describedby="forgot-email-error"
+                required
+              />
+            </div>
+            <div id="forgot-email-error" class="auth-input-error" role="alert" aria-live="polite"></div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            id="forgot-submit"
+            type="submit"
+            class="auth-btn-primary"
+            aria-label="Send password reset link"
+          >
+            Send reset link
+          </button>
+        </form>
+
+        <!-- Back link -->
+        <button
+          type="button"
+          class="auth-back-link"
+          data-auth-goto="login"
+          aria-label="Back to sign in"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Back to sign in
+        </button>
+
+        <!-- Success state (shown after submit, aria-live for screen readers) -->
+        <div
+          id="forgot-success"
+          class="auth-success-state"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          tabindex="-1"
+        >
+          <div class="auth-success-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="auth-success-title">Check your inbox</div>
+          <div class="auth-success-body">
+            We sent a link to <em id="forgot-success-email"></em>. It expires in 15 minutes.
+          </div>
+          <button
+            id="forgot-success-back"
+            type="button"
+            class="auth-back-link"
+            aria-label="Return to sign in"
+            style="margin-top: 4px;"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 5l-7 7 7 7"/>
+            </svg>
+            Back to sign in
+          </button>
+        </div>
+
+      </div><!-- /forgot panel -->
+
+    </div><!-- /auth-form-inner -->
+  </div><!-- /auth-form-col -->
+
+
+  <!-- ══════════════════════════════════════════
+       RIGHT: BRAND PANEL
+  ══════════════════════════════════════════ -->
+  <div class="auth-brand-col" aria-hidden="true">
+
+    <!-- Brand logo -->
+    <div class="auth-brand-logo">
+      <div class="auth-brand-logo-mark">P</div>
+      <span class="auth-brand-logo-name">ProgressOS</span>
+    </div>
+
+    <!-- Tagline -->
+    <p class="auth-brand-tagline">
+      Build streaks.<br/>
+      <span>Track what moves the needle.</span>
+    </p>
+
+    <!-- Streak grid visual -->
+    <div class="auth-brand-visual-label">Your last 5 weeks</div>
+
+    <!-- Day labels -->
+    <div class="auth-streak-days">
+      <span class="auth-streak-day-label">M</span>
+      <span class="auth-streak-day-label">T</span>
+      <span class="auth-streak-day-label">W</span>
+      <span class="auth-streak-day-label">T</span>
+      <span class="auth-streak-day-label">F</span>
+      <span class="auth-streak-day-label">S</span>
+      <span class="auth-streak-day-label">S</span>
+    </div>
+
+    <!-- 7×5 streak grid: filled, filled, partial, filled, filled, filled, partial,
+                           partial, filled, filled, filled, filled, partial, filled,
+                           filled, filled, filled, filled, partial, partial, filled,
+                           partial, filled, filled, filled, filled, filled, partial,
+                           filled, partial, partial, partial, filled, filled, filled -->
+    <div class="auth-streak-grid">
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell partial"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+      <div class="auth-streak-cell filled"></div>
+    </div>
+
+    <!-- Weekly bar chart -->
+    <div class="auth-brand-visual-label">This week</div>
+    <div class="auth-week-chart" role="img" aria-label="Weekly activity chart">
+      <!-- Mon 45% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar partial" style="height: 45%;"></div>
+        <span class="auth-week-label">M</span>
+      </div>
+      <!-- Tue 70% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar active" style="height: 70%;"></div>
+        <span class="auth-week-label">T</span>
+      </div>
+      <!-- Wed 55% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar partial" style="height: 55%;"></div>
+        <span class="auth-week-label">W</span>
+      </div>
+      <!-- Thu 90% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar active" style="height: 90%;"></div>
+        <span class="auth-week-label">T</span>
+      </div>
+      <!-- Fri 100% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar active" style="height: 100%;"></div>
+        <span class="auth-week-label">F</span>
+      </div>
+      <!-- Sat 65% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar partial" style="height: 65%;"></div>
+        <span class="auth-week-label">S</span>
+      </div>
+      <!-- Sun 30% -->
+      <div class="auth-week-bar-wrap">
+        <div class="auth-week-bar" style="height: 30%;"></div>
+        <span class="auth-week-label">S</span>
+      </div>
+    </div>
+
+    <!-- Testimonial -->
+    <div class="auth-testimonial">
+      <p class="auth-testimonial-text">
+        "I've tried every tracker. ProgressOS is the first one I actually use."
+      </p>
+      <div class="auth-testimonial-author">
+        <div class="auth-testimonial-avatar" aria-hidden="true">P</div>
+        <div>
+          <div class="auth-testimonial-meta"><strong>Priya M.</strong></div>
+          <div class="auth-testimonial-streak">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+              <path d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+            </svg>
+            142-day streak
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /auth-brand-col -->
+
+</div><!-- /auth-shell -->
+
+<!-- Auth JS — loaded at end of body -->
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  
+  <!-- SEO & Social Meta Tags -->
+  <title>ProgressOS — Personal Productivity Dashboard</title>
+  <meta name="description" content="ProgressOS is an all-in-one personal productivity dashboard to track tasks, habits, coding and DSA progress, goals, focus sessions, and achievements. Stay consistent. Level up.">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:title" content="ProgressOS — Personal Productivity Dashboard">
+  <meta property="og:description" content="Track tasks, habits, coding progress, goals, and focus time in one unified dashboard. Stay consistent. Level up.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236366f1'/><text x='50' y='68' font-family='sans-serif' font-size='56' font-weight='bold' fill='white' text-anchor='middle'>P</text></svg>" type="image/svg+xml">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<script>
+  // Auth gate — redirect to login if no session flag is set
+  if (!localStorage.getItem('progressos-authed')) {
+    window.location.replace('login.html');
+  }
+</script>
+<body>
+  <!-- Mobile Overlay -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar">
+    <!-- Logo at top -->
+    <div class="sidebar-logo">
+      <div class="logo-icon">P</div>
+      <div class="logo-text">
+        <span class="logo-title">ProgressOS</span>
+        <span class="logo-sub">Stay consistent. Level up.</span>
+      </div>
+    </div>
+
+    <!-- Nav links (ALL 13) with lucide icons -->
+    <nav class="sidebar-nav">
+      <a href="#dashboard" class="nav-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+      <a href="#tasks" class="nav-link"><i data-lucide="check-square"></i><span>My Tasks</span></a>
+      <a href="#heatmap" class="nav-link"><i data-lucide="activity"></i><span>Heatmap</span></a>
+      <a href="#coding" class="nav-link"><i data-lucide="code-2"></i><span>Coding & DSA</span></a>
+      <a href="#habits" class="nav-link"><i data-lucide="repeat"></i><span>Habits</span></a>
+      <a href="#goals" class="nav-link"><i data-lucide="target"></i><span>Goals</span></a>
+      <a href="#projects" class="nav-link"><i data-lucide="folder-open"></i><span>Projects</span></a>
+      <a href="#notes" class="nav-link"><i data-lucide="book-open"></i><span>Notes & Journal</span></a>
+      <a href="#timer" class="nav-link"><i data-lucide="timer"></i><span>Focus Timer</span></a>
+      <a href="#calendar" class="nav-link"><i data-lucide="calendar"></i><span>Calendar</span></a>
+      <a href="#achievements" class="nav-link"><i data-lucide="award"></i><span>Achievements</span></a>
+      <a href="#analytics" class="nav-link"><i data-lucide="bar-chart-3"></i><span>Analytics</span></a>
+      <a href="#settings" class="nav-link"><i data-lucide="settings"></i><span>Settings</span></a>
+    </nav>
+
+    <!-- Sidebar footer -->
+    <div class="sidebar-footer" style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <a href="login.html" class="btn-icon" title="Sign out" aria-label="Sign out" style="color:var(--text-secondary);" onclick="localStorage.removeItem('progressos-authed')">
+        <i data-lucide="log-out"></i>
+      </a>
+      <button id="theme-toggle" class="btn-icon" title="Toggle theme" aria-label="Toggle theme">
+        <i data-lucide="sun"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile top header -->
+  <header id="mobile-header">
+    <button id="menu-toggle" class="btn-icon" aria-label="Toggle navigation menu">
+      <i data-lucide="menu"></i>
+    </button>
+    <span class="mobile-logo">ProgressOS</span>
+    <button id="theme-toggle-mobile" class="btn-icon" onclick="Theme.toggle()" aria-label="Toggle theme" title="Toggle theme">
+      <i data-lucide="sun"></i>
+    </button>
+  </header>
+
+  <!-- Main content area -->
+  <main id="app" class="main-content"></main>
+
+  <!-- Toast container -->
+  <div id="toast-container"></div>
+
+  <!-- Modal system -->
+  <div id="modal-overlay">
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <button class="btn-icon" onclick="Modal.close()" aria-label="Close modal" title="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Third-party CDN Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application Modules (order matters) -->
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/heatmap.js"></script>
+  <script src="js/coding.js"></script>
+  <script src="js/habits.js"></script>
+  <script src="js/goals.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/achievements.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
